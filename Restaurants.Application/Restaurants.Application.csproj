@@ -13,11 +13,15 @@
   <ItemGroup>
     <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
     <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
-    <PackageReference Include="MediatR" Version="13.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0-preview.5.25277.114" />
+    <PackageReference Include="MediatR" Version="14.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Dishes\Commands\DeleteDish\" />
+    <Folder Include="Dishes\Commands\UpdateDish\" />
+    <Folder Include="Dishes\Queries\GetAllDishes\" />
+    <Folder Include="Dishes\Queries\GetDishById\" />
     <Folder Include="Restaurants\Validators\" />
   </ItemGroup>
 

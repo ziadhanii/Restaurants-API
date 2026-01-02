@@ -39,15 +39,10 @@ public class RestaurantsController(IMediator mediator) : ControllerBase
     }
 
     [HttpPatch("{id:int}")]
-    public async Task<IActionResult> UpdateRestaurant([FromRoute] int id, [FromBody] UpdateRestaurantCommand command)
+    public async Task<IActionResult> UpdateRestaurant([FromRoute] int id, UpdateRestaurantCommand command)
     {
         command.Id = id;
-
-        var isUpdated = await mediator.Send(command);
-
-        if (!isUpdated)
-            return NotFound();
-
+        await mediator.Send(command);
         return NoContent();
     }
 
@@ -55,11 +50,8 @@ public class RestaurantsController(IMediator mediator) : ControllerBase
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteRestaurant([FromRoute] int id)
     {
-        var isDeleted = await mediator.Send(new DeleteRestaurantCommand(id));
 
-        if (isDeleted)
-            return NotFound();
-
+        await mediator.Send(new DeleteRestaurantCommand(id));
         return NoContent();
     }
 }
