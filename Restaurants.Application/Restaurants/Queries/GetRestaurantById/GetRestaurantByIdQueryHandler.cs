@@ -17,7 +17,7 @@ public class GetRestaurantByIdQueryHandler(
     {
         logger.LogInformation($"Getting restaurant {request.Id}");
 
-        var restaurant = await restaurantsRepository.GetByIdAsync(request.Id)
+        var restaurant = await restaurantsRepository.GetByIdAsync(request.Id ,cancellationToken)
            ?? throw new NotFoundException(nameof(Restaurant), request.Id.ToString());
 
         return mapper.Map<RestaurantDto>(restaurant);

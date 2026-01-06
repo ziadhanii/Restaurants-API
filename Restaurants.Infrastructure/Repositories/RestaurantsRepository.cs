@@ -8,35 +8,29 @@ namespace Restaurants.Infrastructure.Repositories;
 internal class RestaurantsRepository(RestaurantsDbContext dbContext)
     : IRestaurantsRepository
 {
-    public async Task<IEnumerable<Restaurant>> GetAllAsync()
-    {
-        var restaurants = await dbContext
+    public async Task<IEnumerable<Restaurant>> GetAllAsync(CancellationToken cancellationToken)
+             => await dbContext
             .Restaurants
-            .Include(r => r.Dishes).ToListAsync();
-        return restaurants;
-    }
+            .Include(r => r.Dishes).ToListAsync(cancellationToken);
 
-    public async Task<Restaurant?> GetByIdAsync(int id)
-    {
-        var restaurant = await dbContext.Restaurants
+
+    public async Task<Restaurant?> GetByIdAsync(int id , CancellationToken cancellationToken) =>
+             await dbContext.Restaurants
             .Include(r => r.Dishes)
-            .FirstOrDefaultAsync(x => x.Id == id);
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
-        return restaurant;
-    }
-
-    public async Task<int> Create(Restaurant entity)
+    public async Task<int> Create(Restaurant entity , CancellationToken cancellationToken)
     {
         dbContext.Restaurants.Add(entity);
-        await dbContext.SaveChangesAsync();
+        await dbContext.SaveChangesAsync(cancellationToken);
         return entity.Id;
     }
 
-    public async Task Delete(Restaurant entity)
+    public async Task Delete(Restaurant entity ,CancellationToken cancellationToken)
     {
         dbContext.Restaurants.Remove(entity);
-        await dbContext.SaveChangesAsync();
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task SaveChanges() => dbContext.SaveChangesAsync();
+    public async Task SaveChanges(CancellationToken cancellationToken) => await dbContext.SaveChangesAsync(cancellationToken);
 }

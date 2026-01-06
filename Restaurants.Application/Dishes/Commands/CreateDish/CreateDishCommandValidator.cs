@@ -7,13 +7,13 @@ public class CreateDishCommandValidator : AbstractValidator<CreateDishCommand>
     public CreateDishCommandValidator()
     {
         RuleFor(dish => dish.Price)
-         .GreaterThanOrEqualTo(0)
-         .WithMessage("Price must be greater than or equal to 0.");
+         .GreaterThan(0)
+         .WithMessage("Price must be greater than 0.");
 
 
         RuleFor(dish => dish.KiloCalories)
-            .GreaterThanOrEqualTo(0)
-            .WithMessage("KiloCalories must be greater than or equal to 0 if provided.");
+                   .GreaterThan(0)
+            .WithMessage("KiloCalories must be greater than 0 if provided.");
 
     }
 }

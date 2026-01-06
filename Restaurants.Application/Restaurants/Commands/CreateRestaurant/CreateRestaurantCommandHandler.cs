@@ -17,7 +17,7 @@ public class CreateRestaurantCommandHandler(
 
         var restaurant = mapper.Map<Restaurant>(request);
 
-        int id = await restaurantsRepository.Create(restaurant);
+        int id = await restaurantsRepository.Create(restaurant, cancellationToken);
         return id;
     }
 }

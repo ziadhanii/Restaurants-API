@@ -17,7 +17,7 @@ public class UpdateRestaurantCommandHandler(
         logger.LogInformation("Updating restaurant with id: {RestaurantId} with {@UpdatedRestaurant}", request.Id,
             request);
 
-        var restaurant = await restaurantsRepository.GetByIdAsync(request.Id);
+        var restaurant = await restaurantsRepository.GetByIdAsync(request.Id, cancellationToken);
 
         if (restaurant is null)
             throw new NotFoundException(nameof(Restaurant), request.Id.ToString());
@@ -28,6 +28,6 @@ public class UpdateRestaurantCommandHandler(
         // restaurant.Description = request.Description;
         // restaurant.HasDelivery = request.HasDelivery;
 
-        await restaurantsRepository.SaveChanges();
+        await restaurantsRepository.SaveChanges(cancellationToken);
     }
 }

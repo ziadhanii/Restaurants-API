@@ -16,42 +16,42 @@ public class RestaurantsController(IMediator mediator) : ControllerBase
 {
     [HttpGet("")]
     [AllowAnonymous]
-    public async Task<ActionResult<IEnumerable<RestaurantDto>>> GetAll()
+    public async Task<ActionResult<IEnumerable<RestaurantDto>>> GetAll(CancellationToken cancellationToken)
     {
-        var restaurants = await mediator.Send(new GetAllRestaurantsQuery());
+        var restaurants = await mediator.Send(new GetAllRestaurantsQuery(), cancellationToken);
         return Ok(restaurants);
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<RestaurantDto?>> GetById([FromRoute] int id)
+    public async Task<ActionResult<RestaurantDto?>> GetById([FromRoute] int id, CancellationToken cancellationToken)
     {
-        var restaurant = await mediator.Send(new GetRestaurantByIdQuery(id));
+        var restaurant = await mediator.Send(new GetRestaurantByIdQuery(id), cancellationToken);
 
         return restaurant is not null ? Ok(restaurant) : NotFound();
     }
 
 
     [HttpPost("")]
-    public async Task<IActionResult> CreateRestaurant([FromBody] CreateRestaurantCommand command)
+    public async Task<IActionResult> CreateRestaurant([FromBody] CreateRestaurantCommand command, CancellationToken cancellationToken)
     {
-        var id = await mediator.Send(command);
+        var id = await mediator.Send(command, cancellationToken);
         return CreatedAtAction(nameof(GetById), new { id }, null);
     }
 
     [HttpPatch("{id:int}")]
-    public async Task<IActionResult> UpdateRestaurant([FromRoute] int id, UpdateRestaurantCommand command)
+    public async Task<IActionResult> UpdateRestaurant([FromRoute] int id, UpdateRestaurantCommand command, CancellationToken cancellationToken)
     {
         command.Id = id;
-        await mediator.Send(command);
+        await mediator.Send(command, cancellationToken);
         return NoContent();
     }
 
 
     [HttpDelete("{id:int}")]
-    public async Task<IActionResult> DeleteRestaurant([FromRoute] int id)
+    public async Task<IActionResult> DeleteRestaurant([FromRoute] int id, CancellationToken cancellationToken)
     {
 
-        await mediator.Send(new DeleteRestaurantCommand(id));
+        await mediator.Send(new DeleteRestaurantCommand(id), cancellationToken);
         return NoContent();
     }
 }

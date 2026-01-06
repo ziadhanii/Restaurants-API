@@ -15,7 +15,7 @@ public class GetAllRestaurantsQueryHandler(
         CancellationToken cancellationToken)
     {
         logger.LogInformation("Getting all restaurants");
-        var restaurants = await restaurantsRepository.GetAllAsync();
+        var restaurants = await restaurantsRepository.GetAllAsync(cancellationToken);
         var restaurantsDtos = mapper.Map<IEnumerable<RestaurantDto>>(restaurants);
         return restaurantsDtos;
     }
