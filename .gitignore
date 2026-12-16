@@ -12,6 +12,8 @@
 *.vs
 *.idea
 *.github
+*.idea
+*.idea.Restaurants
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs

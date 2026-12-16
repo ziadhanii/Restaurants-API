@@ -6,6 +6,7 @@ using Restaurants.Application.Extensions;
 using Restaurants.Domain.Entities;
 using Restaurants.Infrastructure.Extensions;
 using Restaurants.Infrastructure.Seeders;
+using Scalar.AspNetCore;
 using Serilog;
 
 
@@ -19,6 +20,9 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.MapOpenApi();
+app.MapScalarApiReference();
 
 app.UseSwagger();
 app.UseSwaggerUI(options =>
